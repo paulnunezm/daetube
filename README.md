@@ -27,25 +27,25 @@ xcode-select --install
 From the repo root:
 
 ```sh
-swift clipboard_listener.swift
+swift daetube.swift
 ```
 
 Copy a YouTube URL; it should launch `mpv`.
 
 ## Compile (binary)
 
-Example install path: `~/Applications/ClipboardListener/clipboard_listener`.
+Example install path: `~/Applications/DaeTube/DaeTube`.
 
 ```sh
-mkdir -p ~/Applications/ClipboardListener
-swiftc /Users/paulnunez/Documents/1.Projects/DaeTube/clipboard_listener.swift -O -o ~/Applications/ClipboardListener/clipboard_listener
+mkdir -p ~/Applications/DaeTube
+swiftc /Users/.../.../DaeTube/DaeTube.swift -O -o ~/Applications/DaeTube/daetube
 ```
 
 ## Run as a user agent (LaunchAgent)
 
 Create this file:
 
-`~/Library/LaunchAgents/com.nunez.clipboardlistener.plist`
+`~/Library/LaunchAgents/com.nunez.daetube.pdlist`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -53,11 +53,11 @@ Create this file:
 <plist version="1.0">
   <dict>
     <key>Label</key>
-    <string>com.nunez.clipboardlistener</string>
+    <string>com.nunez.daetube</string>
 
     <key>ProgramArguments</key>
     <array>
-      <string>/Users/paulnunez/Applications/ClipboardListener/clipboard_listener</string>
+      <string>/Users/.../Applications/DaeTube/daetubee</string>
     </array>
 
     <key>RunAtLoad</key>
@@ -67,9 +67,9 @@ Create this file:
     <true/>
 
     <key>StandardOutPath</key>
-    <string>/Users/paulnunez/Library/Logs/clipboard_listener.log</string>
+    <string>/Users/.../Library/Logs/daetube.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/paulnunez/Library/Logs/clipboard_listener.log</string>
+    <string>/Users/.../Library/Logs/daetube.log</string>
   </dict>
 </plist>
 ```
@@ -77,15 +77,15 @@ Create this file:
 Load the agent:
 
 ```sh
-launchctl unload ~/Library/LaunchAgents/com.nunez.clipboardlistener.plist 2>/dev/null
-launchctl load ~/Library/LaunchAgents/com.nunez.clipboardlistener.plist
+launchctl unload ~/Library/LaunchAgents/com.nunez.daetube.plist 2>/dev/null
+launchctl load ~/Library/LaunchAgents/com.nunez.daetube.plist
 ```
 
 Check status and logs:
 
 ```sh
-launchctl list | grep clipboardlistener
-tail -n 100 ~/Library/Logs/clipboard_listener.log
+launchctl list | grep daetube
+tail -n 100 ~/Library/Logs/daetube.log
 ```
 
 ## Notes
